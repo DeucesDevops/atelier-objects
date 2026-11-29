@@ -70,7 +70,15 @@ Push images with the build workflow, or build them locally and push the git SHA.
 | Variable `VITE_API_URL` | web-app build |
 | Secret `SONAR_TOKEN`, `SONAR_HOST_URL` | SonarQube, optional |
 
-Plan is skipped when the AWS role, state bucket, or domain is unset.
+Plan is skipped when the AWS role, state bucket, or domain is unset. Image builds, scans, SBOM generation, and Compose integration checks still run without AWS.
+
+## 7. Record and promote a release
+
+Both environments start with the deliberate placeholder tag `0.0.0`. Do not expect healthy application pods until actual SHA-tagged images are published and recorded. Use the Deploy workflow with `dev` to record the published SHA in `values-dev.yaml`. For production, select `production` to update `values-production.yaml`, then promote `dev` to `main` through a checked PR. Production Argo CD defaults to tracking `main`.
+
+The build workflow uses one ECR role/prefix configuration at a time. Configure it for the target environment and publish all nine images there before recording that SHA. A release into `atelier-` does not populate `atelier-dev-`.
+
+Cloud verification remains a separate step: confirm AWS credentials, state/KMS permissions, cluster API connectivity, DNS delegation, service secrets and data endpoints, image publication, Argo CD sync, public checkout, and monitoring in the actual account. Repository validation alone does not prove a deployed environment.
 
 ## Local checks
 

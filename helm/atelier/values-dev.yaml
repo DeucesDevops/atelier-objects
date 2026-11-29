@@ -1,0 +1,3 @@
+# Set only to an immutable SHA that the dev ECR build has published.
+image:
+  tag: "0.0.0" # deploy-image-tag

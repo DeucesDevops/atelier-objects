@@ -95,6 +95,7 @@ jobs:
           TF_STATE_BUCKET: ${{ secrets.TF_STATE_BUCKET }}
           TF_DOMAIN: ${{ vars.TF_DOMAIN }}
           TF_VAR_github_repository: ${{ github.repository }}
+          TF_VAR_state_bucket_arn: arn:aws:s3:::${{ secrets.TF_STATE_BUCKET }}
         run: |
           set -euo pipefail
           terraform init -input=false -no-color \

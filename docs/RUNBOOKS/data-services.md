@@ -9,6 +9,7 @@ These dependencies are not created by Terraform. Connection strings live in Secr
 `platform/data/in-cluster.yaml` runs Postgres 16, Redis 7, and Redpanda v24.3.5, the same generations as `compose.yml`. Apply it only after the gp3 StorageClass exists:
 
 ```bash
+kubectl create namespace data --dry-run=client -o yaml | kubectl apply -f -
 kubectl -n data create secret generic commerce-data \
   --from-literal=POSTGRES_USER='choose-a-user' \
   --from-literal=POSTGRES_PASSWORD='choose-a-password'

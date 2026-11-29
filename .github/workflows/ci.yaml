@@ -112,3 +112,52 @@ jobs:
       - name: Test
         working-directory: ${{ matrix.workdir }}
         run: ${{ matrix.test }}
+
+  compose:
+    name: Compose checkout and events
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Validate Compose
+        run: docker compose config --quiet
+      - name: Build and start all services
+        run: docker compose up --build --wait --wait-timeout 300
+      - name: Seed demo stock
+        run: ./commerce-demo/seed.sh
+      - name: Check public health endpoints
+        env:
+          BASE_URL: http://localhost:8080
+          WEB_URL: http://localhost:5173
+        run: ./tests/smoke/health.sh
+      - name: Exercise checkout, refund, decline, and events
+        run: python3 tests/smoke/commerce.py
+      - name: Diagnostics
+        if: failure()
+        run: |
+          docker compose ps --all
+          docker compose logs --no-color --tail=100
+      - name: Remove test containers and data
+        if: always()
+        run: docker compose down --volumes --remove-orphans
+
+  platform:
+    name: Helm and shell validation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Set up Helm
+        uses: azure/setup-helm@v4
+      - name: Validate scripts
+        run: |
+          bash -n scripts/*.sh scripts/lib/*.sh commerce-demo/*.sh tests/smoke/*.sh
+          shellcheck scripts/*.sh scripts/lib/*.sh tests/smoke/*.sh
+      - name: Lint and render charts
+        run: |
+          helm lint helm/atelier
+          helm lint helm/atelier-argocd-application
+          helm template atelier helm/atelier -f helm/atelier/values-dev.yaml > /tmp/atelier-dev.yaml
+          helm template atelier helm/atelier -f helm/atelier/values-production.yaml --set domain=example.com > /tmp/atelier-production.yaml
+          helm template atelier helm/atelier-argocd-application > /tmp/atelier-application.yaml
