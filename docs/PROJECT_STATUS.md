@@ -19,6 +19,7 @@ The 27 November CI, Security, and Terraform workflow runs passed on main and dev
 - Create the data namespace before the dev database secret.
 - Patch runtime image vulnerabilities exposed by the newly enabled scans: remove unused npm/Yarn, update Nginx/FastAPI, and apply distro security updates.
 - Report missing SonarQube credentials explicitly; wait for its quality gate when configured.
+- Restore payment-service Kafka auto-configuration after the Spring Boot 4 upgrade and add a database-backed application startup regression test. The first full-stack run exposed this runtime failure despite the earlier passing unit tests.
 
 ## Remaining account-specific work
 
