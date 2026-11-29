@@ -102,6 +102,15 @@ def main():
         )
 
     eventually("analytics consumes the confirmed order", recorded)
+
+    def captured_event():
+        status, events = request("GET", "/api/analytics/events")
+        return status == 200 and any(
+            item["type"] == "payment.captured" and item["data"].get("orderId") == order_id
+            for item in events
+        )
+
+    eventually("payment publishes a captured event through Kafka", captured_event)
     status, cancelled = request("POST", f"/api/orders/{order_id}/cancel", {}, token)
     check(status in (200, 201) and cancelled["status"] == "CANCELLED", "order cancels")
     status, payment = request("GET", f"/api/payments/payments/{payment_id}")
