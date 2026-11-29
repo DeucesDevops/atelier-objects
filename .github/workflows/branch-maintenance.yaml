@@ -1,0 +1,97 @@
+name: Branch maintenance
+
+on:
+  push:
+    branches: [dev]
+    paths:
+      - .github/branch-cleanup-targets.json
+      - .github/workflows/branch-maintenance.yaml
+  pull_request:
+    types: [closed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: branch-maintenance
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Checkout maintenance configuration
+        uses: actions/checkout@v7
+        with:
+          ref: dev
+          persist-credentials: false
+      - name: Remove completed branches
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import subprocess
+          from pathlib import Path
+          from urllib.parse import quote
+
+          repository = os.environ["GH_REPO"]
+          event_name = os.environ["GITHUB_EVENT_NAME"]
+          event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
+          permanent = {"dev", "main"}
+
+          def api(path, method="GET", fields=None):
+              command = ["gh", "api", "--method", method, path]
+              for key, value in (fields or {}).items():
+                  command.extend(["-f", f"{key}={value}"])
+              result = subprocess.run(command, check=True, text=True, capture_output=True)
+              return json.loads(result.stdout) if result.stdout.strip() else None
+
+          def pages(path):
+              command = ["gh", "api", "--paginate", "--slurp", path]
+              result = subprocess.run(command, check=True, text=True, capture_output=True)
+              return [item for page in json.loads(result.stdout) for item in page]
+
+          branches = pages(f"repos/{repository}/branches?per_page=100")
+          heads = {branch["name"]: branch["commit"]["sha"] for branch in branches}
+          if event_name == "pull_request":
+              head = event["pull_request"]["head"]
+              targets = [{"name": head["ref"], "sha": head["sha"]}]
+          elif event_name == "push":
+              targets = json.loads(Path(".github/branch-cleanup-targets.json").read_text())
+          else:
+              targets = [{"name": name, "sha": sha} for name, sha in heads.items()]
+
+          # Write recoverable commit IDs before touching any refs.
+          snapshot = [item for item in targets if item["name"] not in permanent]
+          print(json.dumps(snapshot, indent=2), flush=True)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+              summary.write("## Branch cleanup\n\nPermanent branches: dev, main.\n\n")
+              summary.write("| Branch | Previous commit | Result |\n| --- | --- | --- |\n")
+              pulls = pages(f"repos/{repository}/pulls?state=open&per_page=100")
+              for target in snapshot:
+                  name, sha = target["name"], target["sha"]
+                  if name not in heads:
+                      result = "Already removed"
+                  elif heads[name] != sha:
+                      result = "Skipped: head changed; review before deleting"
+                  else:
+                      for pull in pulls:
+                          head = pull["head"]
+                          if head["repo"] and head["repo"]["full_name"] == repository and head["ref"] == name:
+                              api(f"repos/{repository}/pulls/{pull['number']}", "PATCH", {"state": "closed"})
+                      api(f"repos/{repository}/git/refs/heads/{quote(name, safe='')}", "DELETE")
+                      result = "Deleted"
+                  print(f"{name}: {result}", flush=True)
+                  summary.write(f"| {name} | {sha} | {result} |\n")
+
+          remaining = pages(f"repos/{repository}/branches?per_page=100")
+          print("Remaining branches:", ", ".join(branch["name"] for branch in remaining))
+          PY

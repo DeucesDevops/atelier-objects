@@ -1,0 +1,170 @@
+[
+  {
+    "name": "dependabot/docker/services/payment-service/eclipse-temurin-25-jre-alpine",
+    "sha": "bae8404175ed1028304bfd9444e3a9a6ef4bd306"
+  },
+  {
+    "name": "dependabot/docker/services/payment-service/maven-3.9-eclipse-temurin-26",
+    "sha": "1cba4c262bd2241d8c130097957a5fab10d8fd77"
+  },
+  {
+    "name": "dependabot/docker/services/web-app/nginxinc/nginx-unprivileged-1.31-alpine",
+    "sha": "f379033cb6b34246f65535d05380d9ff9838a56a"
+  },
+  {
+    "name": "dependabot/docker/services/web-app/node-26-alpine",
+    "sha": "3ba827ee26feae4b67df60d70f421f3334444135"
+  },
+  {
+    "name": "dependabot/maven/services/payment-service/at.yawk.lz4-lz4-java-1.14.1",
+    "sha": "c39fd7680fbd40fca5f0f1a30eabc5b8d77e09c3"
+  },
+  {
+    "name": "dependabot/maven/services/payment-service/org.xerial.snappy-snappy-java-1.1.10.12",
+    "sha": "e16f27d22049fe1120da75faf702758d2e5361ec"
+  },
+  {
+    "name": "dependabot/npm_and_yarn/ioredis-6.1.0",
+    "sha": "44f7e36c410838c1e3fdff0098038c431fcf75a2"
+  },
+  {
+    "name": "dependabot/npm_and_yarn/multi-75c0a8599d",
+    "sha": "a95a94c8e4f39c40f94dfee4be93be7b047c14d8"
+  },
+  {
+    "name": "dependabot/npm_and_yarn/nestjs/jwt-12.0.5",
+    "sha": "84707460fe7fa1457d1f3cfe62f74aa60b18183d"
+  },
+  {
+    "name": "dependabot/npm_and_yarn/nestjs/platform-express-12.6.0",
+    "sha": "2dadf05e0fdbc5ae3b0e0170534a239fed9190d6"
+  },
+  {
+    "name": "dependabot/npm_and_yarn/ts-jest-29.4.15",
+    "sha": "3ad1afd38762d9ee0215b01a3e396364555104f4"
+  },
+  {
+    "name": "dependabot/npm_and_yarn/tsx-4.23.15",
+    "sha": "1172c9d82d8c3a5249ae9b5292996807aaae44de"
+  },
+  {
+    "name": "dependabot/npm_and_yarn/typeorm-1.1.3",
+    "sha": "163bf1111e76c134fc79f5dd5fc26733fceaefc2"
+  },
+  {
+    "name": "dependabot/npm_and_yarn/typescript-7.0.2",
+    "sha": "611eff73a02a79036c758c12ad23720568514baa"
+  },
+  {
+    "name": "dependabot/npm_and_yarn/vite-8.3.8",
+    "sha": "ba84df8faffd211c7e6f06df0c315ace4ebf3fa6"
+  },
+  {
+    "name": "dependabot/npm_and_yarn/vitejs/plugin-react-6.3.0",
+    "sha": "b5b0bfd705422efae4d68c10eefd98c958eb1c57"
+  },
+  {
+    "name": "dependabot/npm_and_yarn/vitest-5.1.1",
+    "sha": "21df5965c6c57eeeff190eab847916efe2c775b0"
+  },
+  {
+    "name": "dependabot/pip/services/analytics-service/aiokafka-0.15.0",
+    "sha": "e6ef40831870ce9a525a35c8ddc4bbfbf2103bbf"
+  },
+  {
+    "name": "dependabot/pip/services/analytics-service/fastapi-0.165.0",
+    "sha": "7170a5fa7060f3a192a72264af6adfcf37252034"
+  },
+  {
+    "name": "dependabot/pip/services/analytics-service/psycopg-3.3.9",
+    "sha": "4c16bafe3e8f818c35d61e4a92ec7d8d6c478a8a"
+  },
+  {
+    "name": "dependabot/pip/services/analytics-service/pytest-9.2.0",
+    "sha": "b7b9f522e0aa45d1e70b19f826f29bb380ca0b4f"
+  },
+  {
+    "name": "dependabot/pip/services/analytics-service/uvicorn-0.54.0",
+    "sha": "29caa16c75a3103094999693b455377a7009af04"
+  },
+  {
+    "name": "dependabot/pip/services/notification-service/aiokafka-0.15.0",
+    "sha": "26766667cbd73715c50849d87a21675f17dfbe17"
+  },
+  {
+    "name": "dependabot/pip/services/notification-service/fastapi-0.165.0",
+    "sha": "e19b35ddede7fdc2eb9b2d3653c2f87ab2986bda"
+  },
+  {
+    "name": "dependabot/pip/services/notification-service/pydantic-settings-2.16.3",
+    "sha": "0ac44d8cec9d6e30bd52ee4e25f608d8d35a99a5"
+  },
+  {
+    "name": "dependabot/pip/services/notification-service/pytest-9.2.0",
+    "sha": "e6b7ea79af2b7e79eef418b76df7d793e7d1159b"
+  },
+  {
+    "name": "dependabot/pip/services/notification-service/uvicorn-0.54.0",
+    "sha": "af4d246f6c1db68ebdc5ec28afec1ecd74de5a38"
+  },
+  {
+    "name": "dependabot/terraform/terraform/bootstrap/hashicorp/aws-6.74.0",
+    "sha": "752055ec207afeba6031ef392d098a84e39b8506"
+  },
+  {
+    "name": "dependabot/terraform/terraform/environments/dev/hashicorp/aws-6.74.0",
+    "sha": "e3a6b9661da32bfbc5bc976c9a0372bae5b6ff9e"
+  },
+  {
+    "name": "dependabot/terraform/terraform/environments/dev/hashicorp/helm-3.3.0",
+    "sha": "a94e6b45c0d929a2eb51fb9a2316fbe6d38a97fc"
+  },
+  {
+    "name": "dependabot/terraform/terraform/environments/dev/hashicorp/kubernetes-3.5.0",
+    "sha": "144355c4281b541860e180a07fe3bbfb99094a2f"
+  },
+  {
+    "name": "dependabot/terraform/terraform/environments/production/hashicorp/aws-6.74.0",
+    "sha": "6a042da95e7d76f406474f86c5efe1bf35d9cfbf"
+  },
+  {
+    "name": "dependabot/terraform/terraform/environments/production/hashicorp/helm-3.3.0",
+    "sha": "9e64eb34f86012ee04f9077409fe347e242239db"
+  },
+  {
+    "name": "dependabot/terraform/terraform/environments/production/hashicorp/kubernetes-3.5.0",
+    "sha": "0433ff1c47bbce2bd833ed77237af23d6b234801"
+  },
+  {
+    "name": "dependabot/terraform/terraform/modules/cluster/hashicorp/aws-6.74.0",
+    "sha": "3d7630a7975d1b893420ab430efb4e9409d1d518"
+  },
+  {
+    "name": "dependabot/terraform/terraform/modules/dns/hashicorp/aws-6.74.0",
+    "sha": "513794a79cb1ad179391460ef3718d4b12edd50f"
+  },
+  {
+    "name": "dependabot/terraform/terraform/modules/ecr/hashicorp/aws-6.74.0",
+    "sha": "2574dd11f67600b6c6b5ed1f9d226e69d20ee026"
+  },
+  {
+    "name": "dependabot/terraform/terraform/modules/identity/hashicorp/aws-6.74.0",
+    "sha": "a10466d15cebffd7712b1fb63ab4278ba8d815ab"
+  },
+  {
+    "name": "dependabot/terraform/terraform/modules/network/hashicorp/aws-6.74.0",
+    "sha": "2e3c0110dfb0e43945dc35e7c1da14a226e38cc0"
+  },
+  {
+    "name": "dependabot/terraform/terraform/modules/platform/hashicorp/aws-6.74.0",
+    "sha": "554fa3cbfbe4f1f30afa75d447b4878cec7c00b8"
+  },
+  {
+    "name": "dependabot/terraform/terraform/modules/platform/hashicorp/helm-3.3.0",
+    "sha": "b62625fc404e3c5a73b9504238bb2358c5b4f2d6"
+  },
+  {
+    "name": "dependabot/terraform/terraform/modules/storage/hashicorp/aws-6.74.0",
+    "sha": "daba3150adf8464c3bebdc34df700b517bb4eca2"
+  }
+]
