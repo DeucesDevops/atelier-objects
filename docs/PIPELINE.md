@@ -21,7 +21,7 @@ CI also builds and starts the entire Compose stack, checks gateway/web health, a
 `security.yaml` runs four jobs:
 
 - Gitleaks over the git history
-- SonarQube when `SONAR_TOKEN` is set
+- SonarQube when both `SONAR_TOKEN` and `SONAR_HOST_URL` are set, waiting for its quality gate; otherwise the summary explicitly reports that it did not run
 - Trivy filesystem scan for vulnerabilities, misconfiguration, and secrets
 - Checkov with `config/policies/checkov.yaml`, including the custom ECR scan check
 

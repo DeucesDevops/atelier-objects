@@ -17,6 +17,8 @@ The 27 November CI, Security, and Terraform workflow runs passed on main and dev
 - Record immutable dev image tags through a dedicated values file.
 - Default production Argo CD to main and document dev-to-main release promotion.
 - Create the data namespace before the dev database secret.
+- Patch runtime image vulnerabilities exposed by the newly enabled scans: remove unused npm/Yarn, update Nginx/FastAPI, and apply distro security updates.
+- Report missing SonarQube credentials explicitly; wait for its quality gate when configured.
 
 ## Remaining account-specific work
 

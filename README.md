@@ -132,7 +132,7 @@ cd services/analytics-service && ../../.venv/bin/python -m pytest
 
 ## Deployment
 
-Production runs on EKS in `us-east-1`. The domain is a Terraform variable. `example.com` is only the example in `terraform.tfvars.example`.
+The deployment configuration targets EKS in `us-east-1`. Live cloud deployment has not been verified; see [project status](docs/PROJECT_STATUS.md). The domain is a Terraform variable. `example.com` is only the example in `terraform.tfvars.example`.
 
 - [Architecture](docs/ARCHITECTURE.md) for the cluster, ingress, and data path
 - [Setup](docs/SETUP.md) for the state bucket, secrets, and the two-stage apply
