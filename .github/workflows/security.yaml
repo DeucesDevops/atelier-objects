@@ -38,16 +38,20 @@ jobs:
         id: sonar
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
         run: |
-          if [ -z "${SONAR_TOKEN}" ]; then
+          if [ -z "${SONAR_TOKEN}" ] || [ -z "${SONAR_HOST_URL}" ]; then
             echo "configured=false" >> "${GITHUB_OUTPUT}"
-            echo "SONAR_TOKEN is unset; skipping SonarQube."
+            echo "::notice::SonarQube credentials are incomplete; scan and quality gate did not run."
+            echo "### SonarQube: not configured; scan and quality gate did not run" >> "${GITHUB_STEP_SUMMARY}"
           else
             echo "configured=true" >> "${GITHUB_OUTPUT}"
           fi
       - name: SonarQube scan
         if: steps.sonar.outputs.configured == 'true'
         uses: SonarSource/sonarqube-scan-action@v8
+        with:
+          args: -Dsonar.qualitygate.wait=true
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
           SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
