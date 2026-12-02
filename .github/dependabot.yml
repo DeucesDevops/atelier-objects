@@ -1,117 +1,137 @@
-# Version-update PRs are handled on dev to keep only dev and main at rest.
+# Version-update PRs target the dev branch (target-branch: dev).
+# Each ecosystem may have up to 10 open pull requests (open-pull-requests-limit: 10).
 # Dependency security alerts remain enabled in repository settings.
 version: 2
 updates:
   - package-ecosystem: github-actions
-    open-pull-requests-limit: 0
+    open-pull-requests-limit: 10
+    target-branch: dev
     directory: /
     schedule:
       interval: weekly
 
   - package-ecosystem: npm
-    open-pull-requests-limit: 0
+    open-pull-requests-limit: 10
+    target-branch: dev
     directory: /
     schedule:
       interval: weekly
 
   - package-ecosystem: maven
-    open-pull-requests-limit: 0
+    open-pull-requests-limit: 10
+    target-branch: dev
     directory: /services/payment-service
     schedule:
       interval: weekly
 
   - package-ecosystem: pip
-    open-pull-requests-limit: 0
+    open-pull-requests-limit: 10
+    target-branch: dev
     directory: /services/notification-service
     schedule:
       interval: weekly
 
   - package-ecosystem: pip
-    open-pull-requests-limit: 0
+    open-pull-requests-limit: 10
+    target-branch: dev
     directory: /services/analytics-service
     schedule:
       interval: weekly
 
   - package-ecosystem: docker
-    open-pull-requests-limit: 0
+    open-pull-requests-limit: 10
+    target-branch: dev
     directory: /services/payment-service
     schedule:
       interval: weekly
 
   - package-ecosystem: docker
-    open-pull-requests-limit: 0
+    open-pull-requests-limit: 10
+    target-branch: dev
     directory: /services/notification-service
     schedule:
       interval: weekly
 
   - package-ecosystem: docker
-    open-pull-requests-limit: 0
+    open-pull-requests-limit: 10
+    target-branch: dev
     directory: /services/analytics-service
     schedule:
       interval: weekly
 
   - package-ecosystem: docker
-    open-pull-requests-limit: 0
+    open-pull-requests-limit: 10
+    target-branch: dev
     directory: /services/web-app
     schedule:
       interval: weekly
 
   - package-ecosystem: terraform
-    open-pull-requests-limit: 0
+    open-pull-requests-limit: 10
+    target-branch: dev
     directory: /terraform/bootstrap
     schedule:
       interval: weekly
 
   - package-ecosystem: terraform
-    open-pull-requests-limit: 0
+    open-pull-requests-limit: 10
+    target-branch: dev
     directory: /terraform/modules/network
     schedule:
       interval: weekly
 
   - package-ecosystem: terraform
-    open-pull-requests-limit: 0
+    open-pull-requests-limit: 10
+    target-branch: dev
     directory: /terraform/modules/cluster
     schedule:
       interval: weekly
 
   - package-ecosystem: terraform
-    open-pull-requests-limit: 0
+    open-pull-requests-limit: 10
+    target-branch: dev
     directory: /terraform/modules/ecr
     schedule:
       interval: weekly
 
   - package-ecosystem: terraform
-    open-pull-requests-limit: 0
+    open-pull-requests-limit: 10
+    target-branch: dev
     directory: /terraform/modules/dns
     schedule:
       interval: weekly
 
   - package-ecosystem: terraform
-    open-pull-requests-limit: 0
+    open-pull-requests-limit: 10
+    target-branch: dev
     directory: /terraform/modules/storage
     schedule:
       interval: weekly
 
   - package-ecosystem: terraform
-    open-pull-requests-limit: 0
+    open-pull-requests-limit: 10
+    target-branch: dev
     directory: /terraform/modules/identity
     schedule:
       interval: weekly
 
   - package-ecosystem: terraform
-    open-pull-requests-limit: 0
+    open-pull-requests-limit: 10
+    target-branch: dev
     directory: /terraform/modules/platform
     schedule:
       interval: weekly
 
   - package-ecosystem: terraform
-    open-pull-requests-limit: 0
+    open-pull-requests-limit: 10
+    target-branch: dev
     directory: /terraform/environments/dev
     schedule:
       interval: weekly
 
   - package-ecosystem: terraform
-    open-pull-requests-limit: 0
+    open-pull-requests-limit: 10
+    target-branch: dev
     directory: /terraform/environments/production
     schedule:
       interval: weekly
