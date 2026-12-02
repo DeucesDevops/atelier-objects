@@ -100,6 +100,6 @@ module "platform" {
   git_revision                  = var.git_revision
   image_registry                = local.image_registry
   image_prefix                  = var.ecr_repository_prefix
-  helm_value_files              = ["values.yaml"]
+  helm_value_files              = ["values.yaml", "values-dev.yaml"]
   prometheus_retention          = var.prometheus_retention
 }

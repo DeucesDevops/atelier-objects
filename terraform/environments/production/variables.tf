@@ -128,7 +128,7 @@ variable "git_repo_url" {
 }
 
 variable "git_revision" {
-  description = "Revision Argo CD tracks."
+  description = "Revision Argo CD tracks. Production receives reviewed releases from main."
   type        = string
-  default     = "dev"
+  default     = "main"
 }

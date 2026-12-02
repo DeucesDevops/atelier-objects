@@ -16,7 +16,10 @@ ENV PATH="$VIRTUAL_ENV/bin:$PATH"
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
 
-RUN useradd --create-home --uid 10001 app
+RUN apt-get update \
+    && apt-get upgrade -y \
+    && rm -rf /var/lib/apt/lists/* \
+    && useradd --create-home --uid 10001 app
 COPY --from=build --chown=app:app /opt/venv /opt/venv
 COPY services/analytics-service/app app
 

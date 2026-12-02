@@ -13,20 +13,21 @@ on:
         default: production
         type: choice
         options:
+          - dev
           - production
 
 permissions:
   contents: write
 
 concurrency:
-  group: deploy-production
+  group: deploy-${{ inputs.environment }}
   cancel-in-progress: false
 
 jobs:
   bump:
-    name: Bump production image tags
+    name: Record ${{ inputs.environment }} image tags on dev
     runs-on: ubuntu-latest
-    environment: production
+    environment: ${{ inputs.environment }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -36,18 +37,36 @@ jobs:
       - name: Record image tag for Argo CD
         env:
           IMAGE_TAG: ${{ inputs.image_tag }}
-        run: ./scripts/bump-image-tag.sh "${IMAGE_TAG}"
+          TARGET_ENVIRONMENT: ${{ inputs.environment }}
+        run: |
+          if [[ ! "${IMAGE_TAG}" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::Use the full commit SHA published by the image build workflow."
+            exit 1
+          fi
+          values_file="helm/atelier/values-${TARGET_ENVIRONMENT}.yaml"
+          ./scripts/bump-image-tag.sh "${IMAGE_TAG}" "${values_file}"
       - name: Commit and push
         env:
           IMAGE_TAG: ${{ inputs.image_tag }}
+          TARGET_ENVIRONMENT: ${{ inputs.environment }}
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add helm/atelier/values-production.yaml
+          git add "helm/atelier/values-${TARGET_ENVIRONMENT}.yaml"
           if git diff --cached --quiet; then
             echo "Image tag is already ${IMAGE_TAG}."
             exit 0
           fi
-          git commit -m "deploy: set production image tag to ${IMAGE_TAG}"
+          git commit -m "deploy: set ${TARGET_ENVIRONMENT} image tag to ${IMAGE_TAG}"
           git push origin HEAD:dev
+
+      - name: Release next step
+        env:
+          TARGET_ENVIRONMENT: ${{ inputs.environment }}
+        run: |
+          if [ "${TARGET_ENVIRONMENT}" = "production" ]; then
+            echo "Production tracks main. Open a dev-to-main PR, pass its checks, and merge to release." >> "${GITHUB_STEP_SUMMARY}"
+          else
+            echo "Development tracks dev and will reconcile the recorded image SHA." >> "${GITHUB_STEP_SUMMARY}"
+          fi

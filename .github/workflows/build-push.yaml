@@ -72,7 +72,7 @@ jobs:
         run: |
           if [ -z "${AWS_ECR_PUSH_ROLE_ARN}" ]; then
             echo "configured=false" >> "${GITHUB_OUTPUT}"
-            echo "AWS_ECR_PUSH_ROLE_ARN is unset; skipping build and push."
+            echo "::notice::AWS_ECR_PUSH_ROLE_ARN is unset; images will be built, scanned, and inventoried without publishing."
           else
             echo "configured=true" >> "${GITHUB_OUTPUT}"
           fi
@@ -91,9 +91,8 @@ jobs:
         uses: aws-actions/amazon-ecr-login@v2
 
       - name: Build
-        if: steps.creds.outputs.configured == 'true'
         env:
-          REGISTRY: ${{ steps.ecr.outputs.registry }}
+          REGISTRY: ${{ steps.ecr.outputs.registry || 'atelier-ci' }}
           SERVICE: ${{ matrix.service }}
           DOCKERFILE: ${{ matrix.dockerfile }}
           CONTEXT: ${{ matrix.context }}
@@ -114,7 +113,6 @@ jobs:
           "${args[@]}"
 
       - name: Scan image
-        if: steps.creds.outputs.configured == 'true'
         uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: image
@@ -125,7 +123,6 @@ jobs:
           ignore-unfixed: true
 
       - name: SBOM
-        if: steps.creds.outputs.configured == 'true'
         uses: anchore/sbom-action@v0.24.4
         with:
           image: ${{ env.IMAGE }}
@@ -147,4 +144,16 @@ jobs:
             echo "Image ${repo}:${GITHUB_SHA} already exists; immutable tags are not overwritten."
           else
             docker push "${IMAGE}"
+          fi
+
+      - name: Report publication status
+        if: success()
+        env:
+          PUBLISHED: ${{ steps.creds.outputs.configured }}
+          SERVICE: ${{ matrix.service }}
+        run: |
+          if [ "${PUBLISHED}" = "true" ]; then
+            echo "### ${SERVICE}: built, scanned, SBOM generated, published to ECR" >> "${GITHUB_STEP_SUMMARY}"
+          else
+            echo "### ${SERVICE}: built, scanned, SBOM generated; ECR publication not configured" >> "${GITHUB_STEP_SUMMARY}"
           fi
