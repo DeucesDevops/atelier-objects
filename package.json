@@ -10,5 +10,8 @@
     "start:gateway": "npm --workspace @commerce/api-gateway run start:dev",
     "start:web": "npm --workspace @commerce/web-app run dev"
   },
-  "engines": { "node": ">=22" }
+  "engines": { "node": ">=22" },
+  "overrides": {
+    "cross-spawn": "7.1.2"
+  }
 }
